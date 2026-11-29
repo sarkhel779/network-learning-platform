@@ -32,7 +32,9 @@ If the TCP handshake fails, first check addressing, routing, filtering, and the 
 
 <h2 id="remote-access-services">SSH and Telnet remote access</h2>
 
-Remote terminal services let an administrator operate another system. SSH uses **TCP 22** and begins with protocol identification before negotiating protected authentication and session channels. Telnet uses **TCP 23** and negotiates terminal behavior, but it does not encrypt credentials or commands.
+Remote terminal access starts with the same ask-and-answer shape as any other service, just aimed at logging in rather than fetching a page: the client asks to connect and prove who it is, and the server answers by accepting or rejecting that identity. Once the server says yes, the "conversation" changes shape — it becomes an open channel where everything the administrator types is sent to the remote machine, and everything that machine would show on its own screen is sent back.
+
+SSH uses **TCP 22** and begins with protocol identification before negotiating protected authentication and session channels. Telnet uses **TCP 23** and negotiates terminal behavior, but it does not encrypt credentials or commands — anyone watching the wire sees the login and every command in plain text.
 
 <PortTransportPanel service="remote-access" />
 
@@ -48,11 +50,13 @@ Prefer SSH and validate the server host key; a changed key may indicate a rebuil
 
 <h2 id="email-services">SMTP, IMAP, and POP3 email services</h2>
 
-Email uses different protocols for different jobs. SMTP relays mail between servers on **TCP 25** and commonly accepts authenticated client submission on **TCP 587**; **TCP 465** starts protected SMTP submission with implicit TLS. SMTP commands and replies operate on an envelope before the message content is transferred.
+Email is really two separate ask-and-answer conversations wearing one name. Sending is the first: your mail client asks a server to accept a message and deliver it onward, and the server answers with a reply code saying whether it will. Reading is the second, completely independent conversation: your client asks a mailbox server what messages are waiting, and the server answers with the list or the messages themselves. A message can be sent successfully even if, minutes later, the recipient's own "what's in my mailbox" conversation fails for an unrelated reason.
+
+SMTP handles the sending conversation. It relays mail between servers on **TCP 25** and commonly accepts authenticated client submission on **TCP 587**; **TCP 465** starts protected SMTP submission with implicit TLS. SMTP commands and replies operate on an envelope before the message content is transferred.
 
 <PortTransportPanel service="email" />
 
-Mailbox retrieval is separate from delivery. IMAP synchronizes server-held mailboxes on **TCP 143**, or **993** with implicit TLS. POP3 offers a simpler download-oriented model on **TCP 110**, or **995** with implicit TLS. A sender can therefore submit successfully even when the recipient later has an IMAP problem.
+IMAP and POP3 handle the reading conversation. IMAP synchronizes server-held mailboxes on **TCP 143**, or **993** with implicit TLS. POP3 offers a simpler download-oriented model on **TCP 110**, or **995** with implicit TLS.
 
 The client connects to a submission server, which may queue the message and create new SMTP connections to other mail servers. The recipient reads the stored message through an independent IMAP or POP3 connection. Each leg has its own addresses, ports, security, and result codes.
 
@@ -64,13 +68,15 @@ Protect credentials and content with TLS and use authenticated submission rather
 
 <h2 id="file-transfer-services">FTP, FTPS, and SFTP file transfer</h2>
 
-Classic FTP separates commands from file data. The persistent control connection normally reaches **TCP 21**. In active mode the server traditionally initiates a data connection from **TCP 20**; in passive mode the server advertises a negotiated high port and the client initiates the data connection.
+File transfer uses the same ask-and-answer shape as the other services, just split across two connections instead of one. The client asks a question — "log me in," "list this directory," "send me this file" — over a persistent **control connection**, and the server answers each one. But when the answer is a file's actual bytes, FTP doesn't send them down the control connection; it opens a second **data connection** just for that transfer.
+
+Classic FTP's control connection normally reaches **TCP 21**. In active mode the server traditionally initiates a data connection from **TCP 20**; in passive mode the server advertises a negotiated high port and the client initiates the data connection.
 
 <PortTransportPanel service="file-transfer" />
 
 This two-connection design matters at firewalls and NAT devices: successful login proves only that the control path works. A directory listing or transfer can still fail when the negotiated data path is blocked.
 
-FTPS is FTP protected with TLS and retains FTP's separate-channel behavior; **TCP 990** is associated with implicit FTPS control. SFTP is not FTP with another security option: it is an SSH subsystem, normally over **TCP 22**, with a different message and channel design.
+FTPS is FTP protected with TLS and retains FTP's separate-channel behavior; **TCP 990** is associated with implicit FTPS control. SFTP is not FTP with another security option: it is an SSH subsystem, normally over **TCP 22**, with a different message and channel design — one connection, no separate data channel.
 
 Avoid unprotected FTP when credentials or data require confidentiality. When troubleshooting, determine the protocol first, then identify control versus data connections and active versus passive direction. Do not open TCP 20 for an SFTP problem.
 
@@ -80,7 +86,11 @@ Avoid unprotected FTP when credentials or data require confidentiality. When tro
 
 <h2 id="time-services">NTP time synchronization</h2>
 
-NTP commonly uses **UDP 123** to compare clocks. A client exchange records four timestamps: `T1` client transmit, `T2` server receive, `T3` server transmit, and `T4` client receive. From them, the client estimates round-trip delay and clock offset instead of simply copying the server's visible time.
+NTP is the plainest ask-and-answer exchange of the six: the client asks "what time is it right now?" and the server answers. The client doesn't just copy the number it gets back, though — the network took time to deliver both messages, so the client has to account for that delay.
+
+To do that, the exchange records four timestamps: `T1` when the client sent the request, `T2` when the server received it, `T3` when the server sent its reply, and `T4` when the client received that reply. From those four numbers the client estimates round-trip delay and clock offset, then adjusts its own clock — rather than simply trusting whatever time the server's reply claims.
+
+NTP commonly uses **UDP 123** for this exchange.
 
 <PortTransportPanel service="time" />
 
@@ -96,7 +106,7 @@ If no reply arrives, check UDP filtering and return routing. If replies arrive b
 
 <h2 id="monitoring-services">SNMP monitoring and notifications</h2>
 
-SNMP separates a manager from agents on managed devices. A manager normally sends operations such as GetRequest to an agent on **UDP 161**. An agent sends event notifications to a manager's listener on **UDP 162**. A Trap is unacknowledged; an Inform expects a response.
+SNMP uses the familiar ask-and-answer shape for one of its two jobs, and deliberately breaks it for the other. Polling follows the pattern: a manager asks an agent for a value (a GetRequest) on **UDP 161**, and the agent answers. Notifications flip it around: the agent speaks up on its own, without being asked, sending an event straight to the manager's listener on **UDP 162**. A Trap is this unsolicited notification sent and forgotten; an Inform is the same idea but expects the manager to acknowledge it.
 
 <PortTransportPanel service="monitoring" />
 
