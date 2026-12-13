@@ -75,6 +75,8 @@ Think of putting a message inside labeled envelopes. The labels help deliver the
 
 **Application data → TCP segment → IP packet → Ethernet frame → bits carried as signals.**
 
+Each new name marks exactly one header being added, nothing more: application data plus a Transport-layer (TCP) header is called a **segment**; add the Network-layer (IP) header and that same data is now called a **packet**; add the Data-Link-layer (Ethernet) header and it is called a **frame**. The application data inside never changes size or content at any of these stops — only the delivery information wrapped around it does.
+
 A **header** is delivery information placed before the data it carries. Ethernet also uses information at the end, called a **trailer**. A **protocol data unit (PDU)** is simply the name for the unit of data at a particular layer. You do not need to learn detailed header fields yet. With UDP, the transport unit is called a datagram rather than a TCP segment.
 
 The player shows the sender going down the stack and the receiver going up. It is one simplified transfer, not the complete process of opening a website. The top three OSI responsibilities are grouped into the Application step; no separate Session or Presentation header is assumed.
