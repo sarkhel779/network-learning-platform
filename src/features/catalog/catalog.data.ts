@@ -394,7 +394,7 @@ const curriculum: Pathway[] = [
         description: "Explore transport behavior and the services applications rely on.",
         lessons: [
           {
-            id: "lesson_tcp_udp_and_ports", slug: "tcp-reliable-transport", title: "TCP: Reliable Transport",
+            id: "lesson_tcp_udp_and_ports", slug: "tcp-reliable-transport", title: "Transmission Control Protocol: Reliable Transport",
             objective: "Trace TCP connections, byte-stream reliability, receive windows, MSS, window scaling, SACK, and fast retransmission.",
             seo: { title: "TCP Reliable Transport, Sliding Windows and SACK", description: "Learn TCP connections, MSS, window scaling, sliding windows, selective acknowledgements, and fast retransmission through packet flow." }, estimatedMinutes: 40,
             published: true,

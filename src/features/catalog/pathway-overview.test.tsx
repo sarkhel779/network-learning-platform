@@ -90,7 +90,7 @@ describe("PathwayOverview", () => {
     expect(screen.getByRole("link", { name: /icmp, ping and path discovery/i })).toHaveAttribute(
       "href", "/learn/networking-foundations/icmp-ping-and-path-discovery",
     );
-    expect(screen.getByRole("link", { name: /tcp: reliable transport/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /transmission control protocol: reliable transport/i })).toHaveAttribute(
       "href", "/learn/networking-foundations/tcp-reliable-transport",
     );
     expect(screen.getByRole("link", { name: /udp: datagrams and ports/i })).toHaveAttribute(
