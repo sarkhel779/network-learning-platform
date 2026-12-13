@@ -47,7 +47,7 @@ describe("catalog repository", () => {
     {
       title: "Transport and Application Services",
       lessons: [
-        "TCP: Reliable Transport",
+        "Transmission Control Protocol: Reliable Transport",
         "UDP: Datagrams and Ports",
         "DHCP and Automatic Address Configuration",
         "DNS and Name Resolution",
