@@ -35,6 +35,17 @@ function getActiveText(scenario: PacketFlowScenario, step: PacketFlowStep): stri
 }
 
 const PACKET_MARKER_VERTICAL_OFFSET = 30;
+const TOPOLOGY_VIEW_WIDTH = 800;
+const TOPOLOGY_DEFAULT_VIEW_HEIGHT = 270;
+const TOPOLOGY_DEVICE_TOP_MARGIN = 40;
+const TOPOLOGY_DEVICE_BOTTOM_MARGIN = 80;
+
+function topologyViewBox(devices: readonly { y: number }[]): string {
+  const deviceYs = devices.map((device) => device.y);
+  const top = Math.min(0, Math.min(...deviceYs) - TOPOLOGY_DEVICE_TOP_MARGIN);
+  const bottom = Math.max(TOPOLOGY_DEFAULT_VIEW_HEIGHT, Math.max(...deviceYs) + TOPOLOGY_DEVICE_BOTTOM_MARGIN);
+  return `0 ${top} ${TOPOLOGY_VIEW_WIDTH} ${bottom - top}`;
+}
 
 function insetLinkPoint(
   from: { x: number; y: number },
@@ -110,7 +121,7 @@ export function NetworkTopology({
       data-reduced-motion={reducedMotion ? "true" : undefined}
       data-motion-override={forceMotion ? "true" : undefined}
     >
-      <svg viewBox="0 0 800 270" role={onDeviceSelect ? "group" : "img"} aria-labelledby={titleId} aria-describedby={descriptionId}>
+      <svg viewBox={topologyViewBox(scenario.devices)} role={onDeviceSelect ? "group" : "img"} aria-labelledby={titleId} aria-describedby={descriptionId}>
         <title id={titleId}>{scenario.title}</title>
         <desc id={descriptionId}>Topology order: {scenario.devices.map((device) => device.label).join(", ")}. Current step: {step.title}. {step.explanation}</desc>
         <g className="network-topology__links">
