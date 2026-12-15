@@ -19,7 +19,7 @@ const publishedLessons = pathways.flatMap((pathway) =>
 
 describe("lessonProgressManifests", () => {
   it("defines exactly one manifest for every published lesson", () => {
-    expect(lessonProgressManifests).toHaveLength(43);
+    expect(lessonProgressManifests).toHaveLength(44);
 
     expect(lessonProgressManifests.map(({ lessonId }) => lessonId).sort()).toEqual(
       publishedLessons.map(({ lesson }) => lesson.id).sort(),
@@ -86,6 +86,7 @@ describe("lessonProgressManifests", () => {
       "supabase/migrations/202610070001_add_wifi_security_progress.sql",
       "supabase/migrations/202610080001_add_80211_standards_and_association_progress.sql",
       "supabase/migrations/202610090001_add_wireless_site_design_and_roaming_progress.sql",
+      "supabase/migrations/202610100001_add_tls_attacks_and_hardening_progress.sql",
     ].map((path) => readFileSync(resolve(path), "utf8")).join("\n");
     const itemIds = lessonProgressManifests.flatMap(({ items }) =>
       items.map(({ itemId }) => itemId));
@@ -221,6 +222,14 @@ describe("lessonProgressManifests", () => {
     const manifest = getLessonProgressManifest("path_security_protocols", "lesson_tls");
     expect(manifest.items).toHaveLength(12);
     expect(manifest.items.filter(({ kind }) => kind === "interactive").map(({ anchor }) => anchor)).toEqual(["interactive-tls-handshake"]);
+    expect(manifest.items.filter(({ kind }) => kind === "knowledge_check")).toHaveLength(3);
+    expect(manifest.items.some(({ anchor }) => anchor === "pro-deep-dive")).toBe(false);
+  });
+
+  it("registers the TLS Attacks and Hardening lesson with no player and three checks as 11 required items", () => {
+    const manifest = getLessonProgressManifest("path_security_protocols", "lesson_tls_attacks_and_hardening");
+    expect(manifest.items).toHaveLength(11);
+    expect(manifest.items.filter(({ kind }) => kind === "interactive")).toHaveLength(0);
     expect(manifest.items.filter(({ kind }) => kind === "knowledge_check")).toHaveLength(3);
     expect(manifest.items.some(({ anchor }) => anchor === "pro-deep-dive")).toBe(false);
   });
