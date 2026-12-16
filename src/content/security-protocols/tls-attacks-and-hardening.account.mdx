@@ -1,0 +1,41 @@
+{/* TLS_ATTACKS_AND_HARDENING_ACCOUNT_SENTINEL */}
+
+<h2 id="inspect-hardening-evidence">Inspect hardening evidence</h2>
+
+`nmap --script ssl-enum-ciphers -p 443 host` enumerates every protocol version and cipher suite a server will actually accept — direct evidence of whether a downgrade path still exists, rather than trusting a server's advertised configuration. `curl -I https://host` shows whether the response includes a `Strict-Transport-Security` header; its absence means a user's very first visit is still one stripped redirect away from an SSL-stripping attack. `openssl s_client -connect host:443 -tls1` (forcing TLS 1.0) should be *refused* by a hardened server — a successful connection here is itself the finding.
+
+<WiresharkCheck displayFilter="tls">Capture a client connecting through a known TLS-inspecting proxy (many corporate networks) versus one connecting directly. Compare the Certificate message in each: the proxied capture's certificate chains to the organization's internal CA instead of a public one — the clearest packet-level evidence that interception is happening.</WiresharkCheck>
+
+<SectionContinue itemId="tls_attacks_and_hardening_section_inspect_hardening_evidence" anchor="inspect-hardening-evidence" />
+
+<h2 id="guided-downgrade-reasoning-practice">Guided downgrade reasoning practice</h2>
+
+Work through why POODLE required removing SSL 3.0 entirely rather than just making it the client's last-choice preference. If a server (or the version-negotiation logic in a client) still *accepts* SSL 3.0 at all, an on-path attacker doesn't need to compromise any cryptography — they just interfere with the initial handshake attempts in whatever way causes both sides to fall back to the weakest protocol each one still accepts, then exploit that protocol's known weakness. Lowering a broken option's priority doesn't close this path; only refusing to accept it under any circumstance does.
+
+<InterviewScenario title="A legacy client can only speak SSL 3.0 — should the server re-enable it for that one client?">Explain why this reintroduces the exact downgrade path POODLE exploited for every other client the server also serves, not just the legacy one, and why the correct fix is upgrading or isolating the legacy client instead of weakening the server for everyone.</InterviewScenario>
+
+<SectionContinue itemId="tls_attacks_and_hardening_section_guided_downgrade_reasoning_practice" anchor="guided-downgrade-reasoning-practice" />
+
+<h2 id="troubleshoot-tls-hardening">Troubleshoot TLS hardening</h2>
+
+1. After disabling old protocol versions, confirm which clients actually broke (`ssl-enum-ciphers`, or server logs showing failed negotiations) before re-enabling anything — a handshake failure is the hardening working as intended, not a bug.
+2. A sudden wave of "no common cipher suite" failures right after a hardening change usually means a legitimate but outdated client population, not a misconfiguration — check what's actually connecting before loosening the configuration.
+3. If HSTS causes a legitimate internal tool to become unreachable over HTTP, do not disable HSTS site-wide to fix one tool — serve that tool from a different hostname not covered by the HSTS policy instead.
+4. A certificate that validates successfully but chains to an unfamiliar CA is the signature of an interception proxy, not a misconfigured server — confirm with the network or security team before treating it as a certificate error.
+5. If a security scanner reports a weak cipher that a server's own configuration already excludes, confirm you're scanning the server directly and not through a load balancer or CDN terminating TLS with its own, separate configuration.
+
+<InterviewScenario title="A security scan flags TLS 1.0 as enabled, but your server config clearly disables it">Walk through how you'd find the actual source — a load balancer, CDN, or reverse proxy terminating TLS with its own separate (and separately configured) listener in front of the server you checked.</InterviewScenario>
+
+<SectionContinue itemId="tls_attacks_and_hardening_section_troubleshoot_tls_hardening" anchor="troubleshoot-tls-hardening" />
+
+<h2 id="knowledge-check-summary">Knowledge check and summary</h2>
+
+<KnowledgeCheck progressItemId="tls_attacks_and_hardening_check_1" question="What did the POODLE attack actually exploit?" options={["A weakness in TLS 1.3's AEAD cipher", "The fact that SSL 3.0 was still accepted as a fallback option, not a flaw in TLS 1.2 or 1.3 itself", "A bug in how certificates are validated"]} correctIndex={1} explanation="POODLE exploited SSL 3.0's padding scheme, but the real vulnerability was that servers and clients still accepted SSL 3.0 as a fallback at all. The fix was removing it as an acceptable option, not patching its cryptography." />
+
+<KnowledgeCheck progressItemId="tls_attacks_and_hardening_check_2" question="Heartbleed was a flaw in:" options={["The TLS 1.2 protocol specification itself", "One implementation's (OpenSSL's) handling of the heartbeat extension — a memory-safety bug, not a protocol design flaw", "Every TLS implementation simultaneously, because it was a protocol-level issue"]} correctIndex={1} explanation="Heartbleed was a buffer over-read bug in OpenSSL's specific code handling the heartbeat extension. It did not affect other TLS implementations that handled the same extension correctly, which is exactly why it was an implementation flaw rather than a protocol flaw." />
+
+<KnowledgeCheck progressItemId="tls_attacks_and_hardening_check_3" question="Why does an enterprise TLS-inspecting proxy not trigger a certificate warning for managed devices?" options={["Because the proxy doesn't actually decrypt anything", "Because the organization has pre-installed its own private root CA on those devices, so the proxy's forged certificates chain to an already-trusted root", "Because TLS 1.3 exempts enterprise networks from certificate validation"]} correctIndex={1} explanation="The proxy presents a certificate it generates on the fly, signed by the organization's own private CA. Because that CA was deliberately installed as trusted on managed devices in advance, the forged certificate validates normally — the architecture is identical to a MITM attack, but consented to ahead of time." />
+
+<h2 id="pro-deep-dive">Pro deep dive</h2>
+
+<PremiumPreview title="Pro Deep Dive">See how SSL Labs' and testssl.sh's grading criteria translate a server's configuration into a single hardening score, how OCSP stapling interacts with (and can reveal) interception proxies, and the techniques used to detect certificate-pinning bypass attempts in mobile apps.</PremiumPreview>

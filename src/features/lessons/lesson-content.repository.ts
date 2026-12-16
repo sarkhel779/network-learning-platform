@@ -168,6 +168,10 @@ const lessonImports = {
     public: () => import("@/content/security-protocols/tls.public.mdx"),
     account: () => import("@/content/security-protocols/tls.account.mdx"),
   },
+  "security-protocols/tls-attacks-and-hardening": {
+    public: () => import("@/content/security-protocols/tls-attacks-and-hardening.public.mdx"),
+    account: () => import("@/content/security-protocols/tls-attacks-and-hardening.account.mdx"),
+  },
   "security-protocols/ipsec": {
     public: () => import("@/content/security-protocols/ipsec.public.mdx"),
     account: () => import("@/content/security-protocols/ipsec.account.mdx"),

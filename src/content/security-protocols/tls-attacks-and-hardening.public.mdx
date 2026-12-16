@@ -1,0 +1,35 @@
+<LearningObjective>Explain how downgrade attacks, implementation flaws, and interception proxies defeat TLS in practice, and how to harden a deployment against them.</LearningObjective>
+
+<h2 id="why-tls-still-fails">Why TLS still fails in practice</h2>
+
+Everything in the previous TLS lesson describes the protocol working correctly: a sound handshake, mandatory forward secrecy, a verified certificate, an AEAD-protected record layer. None of that protects a deployment that fails in one of three different ways: the two sides can be tricked into negotiating a *weaker* protocol than either actually supports, the *implementation* running the protocol can contain a bug the protocol's design never anticipated, or a third party in the middle can be deliberately trusted to decrypt and re-encrypt everything. Each failure mode defeats TLS without ever breaking its cryptography.
+
+<SectionContinue itemId="tls_attacks_and_hardening_section_why_tls_still_fails" anchor="why-tls-still-fails" />
+
+<h2 id="downgrade-attacks">Downgrade attacks</h2>
+
+A **downgrade attack** forces a connection to use an older, weaker protocol version or cipher suite that both sides would otherwise have avoided. **POODLE** (2014) is the classic example: an attacker who can interfere with a client's connection attempts can trigger a fallback to **SSL 3.0** — still enabled on many servers for compatibility — which pads its blocks in a way that leaks information about encrypted bytes one guess at a time. POODLE didn't break TLS 1.2's cryptography at all; it exploited the fact that SSL 3.0 was still *accepted* as a fallback option. The fix wasn't a patch to SSL 3.0 — it was removing SSL 3.0 (and eventually TLS 1.0 and 1.1) as acceptable fallback versions entirely, the same mandatory-removal principle the previous lesson covered for static RSA key exchange.
+
+<SectionContinue itemId="tls_attacks_and_hardening_section_downgrade_attacks" anchor="downgrade-attacks" />
+
+<h2 id="implementation-flaws">Implementation flaws</h2>
+
+A protocol can be designed correctly and still fail because the *code* implementing it has a bug. **Heartbleed** (2014) was a buffer over-read in OpenSSL's heartbeat extension: a malformed heartbeat request could trick a vulnerable server into copying up to 64KB of its own process memory into the reply — memory that could contain private keys, session data, or other connections' plaintext. Nothing about the TLS protocol itself was flawed; the bug lived entirely in one widely-used implementation's handling of a single extension. This is why RFC compliance alone never certifies a server is actually secure — it tells you the protocol spec was followed, not that the code following it is memory-safe.
+
+<SectionContinue itemId="tls_attacks_and_hardening_section_implementation_flaws" anchor="implementation-flaws" />
+
+<h2 id="interception-proxies">Interception proxies</h2>
+
+Some networks deliberately decrypt TLS traffic in the middle on purpose — an enterprise security proxy terminates the client's TLS connection, inspects the plaintext for malware or policy violations, then opens its own separate TLS connection onward to the real destination. This only works because the organization has already installed its own private root certificate authority onto managed devices, so the proxy's forged certificates are trusted, not flagged as a man-in-the-middle attack. It's architecturally identical to the MITM attack the certificate chain exists to prevent — the only difference is that the client was configured in advance to trust it. This is also exactly why **certificate pinning** (an application trusting one specific certificate or key instead of any chain to a trusted root) breaks on networks like this: pinning is designed to reject precisely this kind of substitution, legitimate or not.
+
+<SectionContinue itemId="tls_attacks_and_hardening_section_interception_proxies" anchor="interception-proxies" />
+
+<h2 id="hardening-a-tls-deployment">Hardening a TLS deployment</h2>
+
+Hardening means closing off the weaker options an attacker could still exploit, not changing the protocol itself. Disable SSL 2.0, SSL 3.0, and TLS 1.0/1.1 entirely rather than merely deprioritizing them — a downgrade attack only works if a weaker option is still *accepted*. Remove weak and non-forward-secret cipher suites (the previous lesson's static-RSA removal is TLS 1.3's version of this). Enable **HSTS (HTTP Strict Transport Security)**: once a browser has seen one HSTS response from a site, it refuses to connect over plain HTTP at all for that site going forward, which closes the specific gap SSL-stripping attacks rely on — silently downgrading a user's very first HTTPS request to HTTP before TLS is ever negotiated.
+
+If the TCP handshake fails, first check addressing, routing, filtering, and the listener. If TCP succeeds but TLS negotiation itself fails, it's a protocol-version or cipher-suite mismatch, a certificate problem, or — as above — a deliberate interception proxy; a given connection can fail for several completely different reasons that produce similar-looking symptoms.
+
+**Quick check:** A successful TLS handshake only proves the negotiation succeeded with *whatever* was offered and accepted — it says nothing about whether a weaker version was accepted, or whether a trusted intermediary is quietly re-encrypting everything in the middle.
+
+<SectionContinue itemId="tls_attacks_and_hardening_section_hardening_a_tls_deployment" anchor="hardening-a-tls-deployment" />

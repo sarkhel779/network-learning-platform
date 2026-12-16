@@ -63,6 +63,7 @@ describe("public sitemap", () => {
       { url: "https://packetsecrets.com/learn/security-protocols/security-fundamentals" },
       { url: "https://packetsecrets.com/learn/security-protocols/pki" },
       { url: "https://packetsecrets.com/learn/security-protocols/tls" },
+      { url: "https://packetsecrets.com/learn/security-protocols/tls-attacks-and-hardening" },
       { url: "https://packetsecrets.com/learn/security-protocols/ipsec" },
       { url: "https://packetsecrets.com/learn/security-protocols/ssh" },
       { url: "https://packetsecrets.com/learn/wireless-networking/wireless-fundamentals" },
