@@ -15,11 +15,12 @@ describe("TLS content", () => {
       "certificates-and-server-authentication",
       "interactive-tls-handshake",
       "tls-record-protocol-and-data-protection",
+      "mutual-tls-and-client-certificates",
     ]);
     expect(lesson.match(/<LearningObjective>/g)).toHaveLength(1);
     expect(lesson).toContain("<TlsHandshakePacketFlow");
-    expect(lesson.match(/<SectionContinue\b/g)).toHaveLength(5);
-    for (const phrase of ["RFC 8446", "one round trip", "(EC)DHE", "perfect forward secrecy", "certificate", "SNI", "AEAD"])
+    expect(lesson.match(/<SectionContinue\b/g)).toHaveLength(6);
+    for (const phrase of ["RFC 8446", "one round trip", "(EC)DHE", "perfect forward secrecy", "certificate", "SNI", "AEAD", "mutual TLS", "CertificateRequest"])
       expect(lesson.toLowerCase()).toContain(phrase.toLowerCase());
   });
 

@@ -15,11 +15,12 @@ describe("PKI content", () => {
       "certificate-validation",
       "interactive-certificate-chain-validation",
       "certificate-revocation",
+      "client-certificates-and-mutual-tls",
     ]);
     expect(lesson.match(/<LearningObjective>/g)).toHaveLength(1);
     expect(lesson).toContain("<CertificateChainValidationPacketFlow");
-    expect(lesson.match(/<SectionContinue\b/g)).toHaveLength(5);
-    for (const phrase of ["RFC 5280", "certificate authorities", "root ca", "intermediate ca", "trust store", "subject alternative name", "ocsp", "crl"])
+    expect(lesson.match(/<SectionContinue\b/g)).toHaveLength(6);
+    for (const phrase of ["RFC 5280", "certificate authorities", "root ca", "intermediate ca", "trust store", "subject alternative name", "ocsp", "crl", "mutual tls", "mTLS"])
       expect(lesson.toLowerCase()).toContain(phrase.toLowerCase());
   });
 

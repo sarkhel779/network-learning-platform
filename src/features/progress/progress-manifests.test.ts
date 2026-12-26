@@ -87,6 +87,7 @@ describe("lessonProgressManifests", () => {
       "supabase/migrations/202610080001_add_80211_standards_and_association_progress.sql",
       "supabase/migrations/202610090001_add_wireless_site_design_and_roaming_progress.sql",
       "supabase/migrations/202610100001_add_tls_attacks_and_hardening_progress.sql",
+      "supabase/migrations/202610110001_add_mtls_section_to_tls_and_pki.sql",
     ].map((path) => readFileSync(resolve(path), "utf8")).join("\n");
     const itemIds = lessonProgressManifests.flatMap(({ items }) =>
       items.map(({ itemId }) => itemId));
@@ -218,9 +219,9 @@ describe("lessonProgressManifests", () => {
     expect(manifest.items.some(({ anchor }) => anchor === "pro-deep-dive")).toBe(false);
   });
 
-  it("registers the TLS lesson with one player and three checks as 12 required items", () => {
+  it("registers the TLS lesson with one player and three checks as 13 required items", () => {
     const manifest = getLessonProgressManifest("path_security_protocols", "lesson_tls");
-    expect(manifest.items).toHaveLength(12);
+    expect(manifest.items).toHaveLength(13);
     expect(manifest.items.filter(({ kind }) => kind === "interactive").map(({ anchor }) => anchor)).toEqual(["interactive-tls-handshake"]);
     expect(manifest.items.filter(({ kind }) => kind === "knowledge_check")).toHaveLength(3);
     expect(manifest.items.some(({ anchor }) => anchor === "pro-deep-dive")).toBe(false);
@@ -250,9 +251,9 @@ describe("lessonProgressManifests", () => {
     expect(manifest.items.some(({ anchor }) => anchor === "pro-deep-dive")).toBe(false);
   });
 
-  it("registers the PKI lesson with one player and three checks as 12 required items", () => {
+  it("registers the PKI lesson with one player and three checks as 13 required items", () => {
     const manifest = getLessonProgressManifest("path_security_protocols", "lesson_pki");
-    expect(manifest.items).toHaveLength(12);
+    expect(manifest.items).toHaveLength(13);
     expect(manifest.items.filter(({ kind }) => kind === "interactive").map(({ anchor }) => anchor)).toEqual(["interactive-certificate-chain-validation"]);
     expect(manifest.items.filter(({ kind }) => kind === "knowledge_check")).toHaveLength(3);
     expect(manifest.items.some(({ anchor }) => anchor === "pro-deep-dive")).toBe(false);
