@@ -9,26 +9,18 @@ import type {
 
 export type { LessonContentModule } from "./lesson-content.types";
 
+// GENERATED FILE — do not hand-edit the `lessonImports` registry below.
+// Run `npm run generate:lesson-content-registry` after adding a lesson to
+// the catalog or adding/removing one of its .public/.account/.pro.mdx files.
+// A content test fails if this file falls out of sync with the catalog and
+// the content files actually on disk.
+
 const lessonImports = {
   "networking-foundations/how-networks-communicate": {
-    public: () =>
-      import("@/content/networking-foundations/how-networks-communicate.public.mdx"),
+    public: () => import("@/content/networking-foundations/how-networks-communicate.public.mdx"),
   },
   "networking-foundations/hosts-and-network-devices": {
-    public: () =>
-      import("@/content/networking-foundations/hosts-and-network-devices.public.mdx"),
-  },
-  "networking-foundations/cables-fibre-wireless-and-network-connections": {
-    public: () =>
-      import("@/content/networking-foundations/cables-fibre-wireless-and-network-connections.public.mdx"),
-    account: () =>
-      import("@/content/networking-foundations/cables-fibre-wireless-and-network-connections.account.mdx"),
-  },
-  "networking-foundations/hubs-bridges-and-switches": {
-    public: () =>
-      import("@/content/networking-foundations/hubs-bridges-and-switches.public.mdx"),
-    account: () =>
-      import("@/content/networking-foundations/hubs-bridges-and-switches.account.mdx"),
+    public: () => import("@/content/networking-foundations/hosts-and-network-devices.public.mdx"),
   },
   "networking-foundations/hubs": {
     public: () => import("@/content/networking-foundations/hubs.public.mdx"),
@@ -39,34 +31,26 @@ const lessonImports = {
   "networking-foundations/switches": {
     public: () => import("@/content/networking-foundations/switches.public.mdx"),
   },
-  "networking-foundations/unicast-broadcast-and-multicast-communication": {
-    public: () =>
-      import("@/content/networking-foundations/unicast-broadcast-and-multicast-communication.public.mdx"),
-    account: () =>
-      import("@/content/networking-foundations/unicast-broadcast-and-multicast-communication.account.mdx"),
-  },
   "networking-foundations/routers-default-gateways-and-network-boundaries": {
-    public: () =>
-      import("@/content/networking-foundations/routers-default-gateways-and-network-boundaries.public.mdx"),
+    public: () => import("@/content/networking-foundations/routers-default-gateways-and-network-boundaries.public.mdx"),
   },
   "networking-foundations/physical-and-logical-addressing": {
     public: () => import("@/content/networking-foundations/physical-and-logical-addressing.public.mdx"),
+  },
+  "networking-foundations/osi-and-tcp-ip-models": {
+    public: () => import("@/content/networking-foundations/osi-and-tcp-ip-models.public.mdx"),
   },
   "networking-foundations/computer-network-basics-final-quiz": {
     public: () => import("@/content/networking-foundations/computer-network-basics-final-quiz.public.mdx"),
     account: () => import("@/content/networking-foundations/computer-network-basics-final-quiz.account.mdx"),
   },
-  "networking-foundations/access-points-modems-onts-and-firewalls": {
-    public: () =>
-      import("@/content/networking-foundations/access-points-modems-onts-and-firewalls.public.mdx"),
-    account: () =>
-      import("@/content/networking-foundations/access-points-modems-onts-and-firewalls.account.mdx"),
+  "networking-foundations/cables-fibre-wireless-and-network-connections": {
+    public: () => import("@/content/networking-foundations/cables-fibre-wireless-and-network-connections.public.mdx"),
+    account: () => import("@/content/networking-foundations/cables-fibre-wireless-and-network-connections.account.mdx"),
   },
-  "networking-foundations/first-packet-journey-through-a-small-network": {
-    public: () =>
-      import("@/content/networking-foundations/first-packet-journey-through-a-small-network.public.mdx"),
-    account: () =>
-      import("@/content/networking-foundations/first-packet-journey-through-a-small-network.account.mdx"),
+  "networking-foundations/unicast-broadcast-and-multicast-communication": {
+    public: () => import("@/content/networking-foundations/unicast-broadcast-and-multicast-communication.public.mdx"),
+    account: () => import("@/content/networking-foundations/unicast-broadcast-and-multicast-communication.account.mdx"),
   },
   "networking-foundations/ethernet-frames-and-mac-addresses": {
     public: () => import("@/content/networking-foundations/ethernet-frames-and-mac-addresses.public.mdx"),
@@ -127,18 +111,23 @@ const lessonImports = {
     account: () => import("@/content/networking-foundations/http-https-tls-and-essential-network-services.account.mdx"),
     pro: () => import("@/content/networking-foundations/http-https-tls-and-essential-network-services.pro.mdx"),
   },
+  "networking-foundations/access-points-modems-onts-and-firewalls": {
+    public: () => import("@/content/networking-foundations/access-points-modems-onts-and-firewalls.public.mdx"),
+    account: () => import("@/content/networking-foundations/access-points-modems-onts-and-firewalls.account.mdx"),
+  },
   "networking-foundations/nat-pat-and-the-complete-internet-packet-journey": {
     public: () => import("@/content/networking-foundations/nat-pat-and-the-complete-internet-packet-journey.public.mdx"),
     account: () => import("@/content/networking-foundations/nat-pat-and-the-complete-internet-packet-journey.account.mdx"),
     pro: () => import("@/content/networking-foundations/nat-pat-and-the-complete-internet-packet-journey.pro.mdx"),
   },
+  "networking-foundations/first-packet-journey-through-a-small-network": {
+    public: () => import("@/content/networking-foundations/first-packet-journey-through-a-small-network.public.mdx"),
+    account: () => import("@/content/networking-foundations/first-packet-journey-through-a-small-network.account.mdx"),
+  },
   "networking-foundations/systematic-network-troubleshooting-capstone": {
     public: () => import("@/content/networking-foundations/systematic-network-troubleshooting-capstone.public.mdx"),
     account: () => import("@/content/networking-foundations/systematic-network-troubleshooting-capstone.account.mdx"),
     pro: () => import("@/content/networking-foundations/systematic-network-troubleshooting-capstone.pro.mdx"),
-  },
-  "networking-foundations/osi-and-tcp-ip-models": {
-    public: () => import("@/content/networking-foundations/osi-and-tcp-ip-models.public.mdx"),
   },
   "routing-protocols/routing-fundamentals": {
     public: () => import("@/content/routing-protocols/routing-fundamentals.public.mdx"),
@@ -164,6 +153,10 @@ const lessonImports = {
     public: () => import("@/content/security-protocols/security-fundamentals.public.mdx"),
     account: () => import("@/content/security-protocols/security-fundamentals.account.mdx"),
   },
+  "security-protocols/pki": {
+    public: () => import("@/content/security-protocols/pki.public.mdx"),
+    account: () => import("@/content/security-protocols/pki.account.mdx"),
+  },
   "security-protocols/tls": {
     public: () => import("@/content/security-protocols/tls.public.mdx"),
     account: () => import("@/content/security-protocols/tls.account.mdx"),
@@ -180,10 +173,6 @@ const lessonImports = {
     public: () => import("@/content/security-protocols/ssh.public.mdx"),
     account: () => import("@/content/security-protocols/ssh.account.mdx"),
   },
-  "security-protocols/pki": {
-    public: () => import("@/content/security-protocols/pki.public.mdx"),
-    account: () => import("@/content/security-protocols/pki.account.mdx"),
-  },
   "wireless-networking/wireless-fundamentals": {
     public: () => import("@/content/wireless-networking/wireless-fundamentals.public.mdx"),
     account: () => import("@/content/wireless-networking/wireless-fundamentals.account.mdx"),
@@ -199,6 +188,10 @@ const lessonImports = {
   "wireless-networking/wireless-site-design-and-roaming": {
     public: () => import("@/content/wireless-networking/wireless-site-design-and-roaming.public.mdx"),
     account: () => import("@/content/wireless-networking/wireless-site-design-and-roaming.account.mdx"),
+  },
+  "networking-foundations/hubs-bridges-and-switches": {
+    public: () => import("@/content/networking-foundations/hubs-bridges-and-switches.public.mdx"),
+    account: () => import("@/content/networking-foundations/hubs-bridges-and-switches.account.mdx"),
   },
 } satisfies LessonContentRegistry;
 
