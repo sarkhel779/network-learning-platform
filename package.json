@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "generate:lesson-content-registry": "WRITE_LESSON_CONTENT_REGISTRY=1 vitest run src/features/lessons/lesson-content.registry.generate.test.ts"
+    "generate:lesson-content-registry": "WRITE_LESSON_CONTENT_REGISTRY=1 vitest run src/features/lessons/lesson-content.registry.generate.test.ts",
+    "scaffold:lesson-progress": "vitest run src/features/progress/lesson-progress-scaffold.cli.test.ts"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",
